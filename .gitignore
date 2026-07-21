@@ -1,4 +1,10 @@
-build/
+# Generated keys
 keys/
+*.pem
+
+# Build files
 *.exe
 *.o
+
+# IDE files
+.vscode/
