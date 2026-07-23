@@ -22,12 +22,12 @@ int main(void)
 
     if (alice_private == NULL || bob_private == NULL)
     {
-        printf("Key generation failed.\n");
+        printf("\nKey generation failed.\n");
         return 1;
     }
 
-    printf("Alice Key Pair Generated.\n");
-    printf("Bob Key Pair Generated.\n");
+    printf("\nAlice Key Pair Generated.\n");
+    printf("\nBob Key Pair Generated.\n");
     
     //Save Keys
 
@@ -37,7 +37,7 @@ int main(void)
     save_private_key(bob_private, "keys/bob_private.pem");
     save_public_key(bob_private, "keys/bob_public.pem");
 
-    printf("Keys saved successfully.\n");
+    printf("\nKeys saved successfully.\n");
 
     //Free Original Keys
 
@@ -57,11 +57,11 @@ int main(void)
     if (!alice_private || !alice_public ||
         !bob_private || !bob_public)
     {
-        printf("Failed to load keys.\n");
+        printf("\nFailed to load keys.\n");
         return 1;
     }
 
-    printf("Keys loaded successfully.\n");
+    printf("\nKeys loaded successfully.\n");
 
     //Generate Shared Secret
 
@@ -77,7 +77,7 @@ int main(void)
             alice_secret,
             &alice_secret_len))
     {
-        printf("Alice shared secret failed.\n");
+        printf("\nAlice shared secret failed.\n");
         return 1;
     }
 
@@ -87,22 +87,22 @@ int main(void)
             bob_secret,
             &bob_secret_len))
     {
-        printf("Bob shared secret failed.\n");
+        printf("\nBob shared secret failed.\n");
         return 1;
     }
 
-    print_hex("Alice Secret", alice_secret, alice_secret_len);
-    print_hex("Bob Secret", bob_secret, bob_secret_len);
+    print_hex("\nAlice Secret", alice_secret, alice_secret_len);
+    print_hex("\nBob Secret", bob_secret, bob_secret_len);
 
     if (memcmp(alice_secret,
                bob_secret,
                alice_secret_len) == 0)
     {
-        printf("Shared Secret MATCHED.\n");
+        printf("\nShared Secret MATCHED.\n");
     }
     else
     {
-        printf("Shared Secret NOT MATCHED.\n");
+        printf("\nShared Secret NOT MATCHED.\n");
         return 1;
     }
 
@@ -113,14 +113,14 @@ int main(void)
 
     if (!generate_random_bytes(iv, IV_SIZE))
     {
-        printf("IV generation failed.\n");
+        printf("\nIV generation failed.\n");
         return 1;
     }
 
     print_hex("IV", iv, IV_SIZE);
 
     unsigned char message[] =
-        "Industrial Cryptography Project using ECC, AES and ECDSA.";
+        "Cryptography Project using ECC, AES and ECDSA.";
 
     printf("\nOriginal Message:\n%s\n", message);
 
@@ -136,11 +136,11 @@ int main(void)
 
     if (cipher_len < 0)
     {
-        printf("Encryption failed.\n");
+        printf("\nEncryption failed.\n");
         return 1;
     }
 
-    print_hex("Ciphertext", ciphertext, cipher_len);
+    print_hex("\nCiphertext", ciphertext, cipher_len);
 
 
     //AES Decryption
@@ -154,7 +154,7 @@ int main(void)
 
     if (plain_len < 0)
     {
-        printf("Decryption failed.\n");
+        printf("\nDecryption failed.\n");
         return 1;
     }
 
@@ -173,12 +173,12 @@ int main(void)
             signature,
             &signature_len))
     {
-        printf("Signing failed.\n");
+        printf("\nSigning failed.\n");
         return 1;
     }
 
     print_hex(
-        "Digital Signature",
+        "\nDigital Signature",
         signature,
         signature_len);
 
@@ -193,21 +193,21 @@ int main(void)
 
     if (verify == 1)
     {
-        printf("Signature Verified Successfully.\n");
+        printf("\nSignature Verified Successfully.\n");
     }
     else if (verify == 0)
     {
-        printf("Signature Verification Failed.\n");
+        printf("\nSignature Verification Failed.\n");
     }
     else
     {
-        printf("Verification Error.\n");
+        printf("\nVerification Error.\n");
     }
 
     //Tampering Demonstration
 
     unsigned char tampered[] =
-        "ICryptography Project using ECC, AES and RSA.";
+        "Cryptography Project using ECC, AES and RSA.";
 
     verify = verify_signature(
         alice_public,
@@ -218,11 +218,11 @@ int main(void)
 
     if (verify == 1)
     {
-        printf("Tampered message accepted (Unexpected).\n");
+        printf("\nTampered message accepted (Unexpected).\n");
     }
     else
     {
-        printf("Tampered message rejected successfully.\n");
+        printf("\nTampered message rejected successfully.\n");
     }
 
     //Cleanup
@@ -238,15 +238,15 @@ int main(void)
 
 
     printf("\nSummary:\n");
-    printf("  [✓] ECC Key Pair Generated\n");
-    printf("  [✓] Keys Saved to PEM Files\n");
-    printf("  [✓] Keys Loaded Successfully\n");
-    printf("  [✓] ECDH Shared Secret Generated\n");
-    printf("  [✓] AES-256 Encryption Successful\n");
-    printf("  [✓] AES-256 Decryption Successful\n");
-    printf("  [✓] ECDSA Signature Created\n");
-    printf("  [✓] ECDSA Signature Verified\n");
-    printf("  [✓] Tampered Message Detection Successful\n");
+    printf("ECC Key Pair Generated\n");
+    printf("Keys Saved to PEM Files\n");
+    printf("Keys Loaded Successfully\n");
+    printf("ECDH Shared Secret Generated\n");
+    printf("AES-256 Encryption Successful\n");
+    printf("AES-256 Decryption Successful\n");
+    printf("ECDSA Signature Created\n");
+    printf("ECDSA Signature Verified\n");
+    printf("Tampered Message Detection Successful\n");
 
     return 0;
 }
