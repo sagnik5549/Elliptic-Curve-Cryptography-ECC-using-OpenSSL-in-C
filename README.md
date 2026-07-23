@@ -48,7 +48,6 @@ Private Key  ─────────────┐
 Public Key   ◄─────────────┘
 ```
 
----
 
 ### Step 2 – Public Key Exchange
 
@@ -62,7 +61,6 @@ Bob ------------------ Public Key ----------------► Alice
 
 The private keys never leave their respective owners.
 
----
 
 ### Step 3 – Shared Secret Generation (ECDH)
 
@@ -89,7 +87,7 @@ Shared Secret
 
 Although both perform different computations, they obtain an **identical shared secret**, which is never transmitted across the network.
 
----
+
 
 ### Step 4 – AES Encryption
 
@@ -109,7 +107,7 @@ Ciphertext
 
 Only someone possessing the same shared secret (Bob) can decrypt the ciphertext.
 
----
+
 
 ### Step 5 – AES Decryption
 
@@ -127,7 +125,7 @@ AES-256 Decryption
 Original Message
 ```
 
----
+
 
 ### Step 6 – Digital Signature (ECDSA)
 
@@ -145,7 +143,7 @@ ECDSA Signature
 
 The signature proves that the message genuinely originated from Alice.
 
----
+
 
 ### Step 7 – Signature Verification
 
@@ -166,7 +164,7 @@ ECDSA Verification
 ✓ Signature Valid
 ```
 
----
+
 
 ### Step 8 – Tampering Detection
 
@@ -187,7 +185,6 @@ Signature Verification
 
 the digital signature verification fails immediately, indicating that the message integrity has been compromised.
 
----
 
 ## Overall Communication Flow
 
@@ -309,7 +306,7 @@ Functions include:
 - Load private keys
 - Load public keys
 
----
+
 
 ## ecc_ecdh
 
@@ -321,7 +318,7 @@ Responsibilities:
 - Compute Bob's shared secret
 - Verify both shared secrets are identical
 
----
+
 
 ## ecc_encrypt
 
@@ -333,7 +330,7 @@ Responsibilities:
 - Encrypt plaintext
 - Decrypt ciphertext
 
----
+
 
 ## ecc_sign
 
@@ -345,7 +342,7 @@ Responsibilities:
 - Verify digital signatures
 - Detect message tampering
 
----
+
 
 ## utils
 
