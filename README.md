@@ -428,7 +428,7 @@ Contains helper utilities such as:
 Using Makefile
 
 ```bash
-make
+mingw32-make
 ```
 
 Manual Compilation
