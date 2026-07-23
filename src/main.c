@@ -14,11 +14,8 @@
 
 int main(void)
 {
-    /*--------------------------------------------------
-      Generate ECC Key Pairs
-    ---------------------------------------------------*/
-
-    printf("\n========== ECC KEY GENERATION ==========\n");
+    
+    //Generate ECC Key Pairs
 
     EC_KEY *alice_private = generate_key_pair();
     EC_KEY *bob_private   = generate_key_pair();
@@ -31,10 +28,8 @@ int main(void)
 
     printf("Alice Key Pair Generated.\n");
     printf("Bob Key Pair Generated.\n");
-
-    /*--------------------------------------------------
-      Save Keys
-    ---------------------------------------------------*/
+    
+    //Save Keys
 
     save_private_key(alice_private, "keys/alice_private.pem");
     save_public_key(alice_private, "keys/alice_public.pem");
@@ -44,18 +39,14 @@ int main(void)
 
     printf("Keys saved successfully.\n");
 
-    /*--------------------------------------------------
-      Free Original Keys
-    ---------------------------------------------------*/
+    //Free Original Keys
+
 
     free_key(alice_private);
     free_key(bob_private);
 
-    /*--------------------------------------------------
-      Load Keys Back
-    ---------------------------------------------------*/
+    //Load Keys Back
 
-    printf("\n========== LOADING KEYS ==========\n");
 
     alice_private = load_private_key("keys/alice_private.pem");
     EC_KEY *alice_public = load_public_key("keys/alice_public.pem");
@@ -72,11 +63,7 @@ int main(void)
 
     printf("Keys loaded successfully.\n");
 
-    /*--------------------------------------------------
-      Generate Shared Secret
-    ---------------------------------------------------*/
-
-    printf("\n========== ECDH ==========\n");
+    //Generate Shared Secret
 
     unsigned char alice_secret[AES_KEY_SIZE];
     unsigned char bob_secret[AES_KEY_SIZE];
@@ -119,11 +106,8 @@ int main(void)
         return 1;
     }
 
-    /*--------------------------------------------------
-      AES Encryption
-    ---------------------------------------------------*/
 
-    printf("\n========== AES ENCRYPTION ==========\n");
+    //AES Encryption
 
     unsigned char iv[IV_SIZE];
 
@@ -157,11 +141,9 @@ int main(void)
     }
 
     print_hex("Ciphertext", ciphertext, cipher_len);
-    /*--------------------------------------------------
-      AES Decryption
-    ---------------------------------------------------*/
 
-    printf("\n========== AES DECRYPTION ==========\n");
+
+    //AES Decryption
 
     int plain_len = aes_decrypt(
         bob_secret,
@@ -178,11 +160,8 @@ int main(void)
 
     printf("Recovered Message:\n%s\n", decrypted);
 
-    /*--------------------------------------------------
-      ECDSA Signing
-    ---------------------------------------------------*/
 
-    printf("\n========== ECDSA SIGNATURE ==========\n");
+    //ECDSA Signing
 
     unsigned char signature[256];
     unsigned int signature_len = 0;
@@ -203,11 +182,7 @@ int main(void)
         signature,
         signature_len);
 
-    /*--------------------------------------------------
-      Signature Verification
-    ---------------------------------------------------*/
-
-    printf("\n========== SIGNATURE VERIFICATION ==========\n");
+    //Signature Verification
 
     int verify = verify_signature(
         alice_public,
@@ -229,14 +204,10 @@ int main(void)
         printf("Verification Error.\n");
     }
 
-    /*--------------------------------------------------
-      Tampering Demonstration
-    ---------------------------------------------------*/
-
-    printf("\n========== TAMPER TEST ==========\n");
+    //Tampering Demonstration
 
     unsigned char tampered[] =
-        "Industrial Cryptography Project using ECC, AES and RSA.";
+        "ICryptography Project using ECC, AES and RSA.";
 
     verify = verify_signature(
         alice_public,
@@ -253,9 +224,9 @@ int main(void)
     {
         printf("Tampered message rejected successfully.\n");
     }
-    /*--------------------------------------------------
-      Cleanup
-    ---------------------------------------------------*/
+
+    //Cleanup
+
 
     free_key(alice_private);
     free_key(alice_public);
@@ -263,9 +234,8 @@ int main(void)
     free_key(bob_private);
     free_key(bob_public);
 
-    printf("\n=========================================\n");
-    printf(" ECC PROJECT DEMONSTRATION COMPLETED\n");
-    printf("=========================================\n");
+    printf("\nECC PROJECT DEMONSTRATION COMPLETED\n");
+
 
     printf("\nSummary:\n");
     printf("  [✓] ECC Key Pair Generated\n");

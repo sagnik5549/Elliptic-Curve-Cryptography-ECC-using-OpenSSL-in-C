@@ -25,10 +25,10 @@ int sign_message(
 
     unsigned char hash[SHA256_DIGEST_LENGTH];
 
-    /* Hash the message */
+    //Hash the message
     SHA256(message, message_len, hash);
 
-    /* Sign the hash */
+    // Sign the hash
     if (!ECDSA_sign(
             0,
             hash,
@@ -61,10 +61,10 @@ int verify_signature(
 
     unsigned char hash[SHA256_DIGEST_LENGTH];
 
-    /* Hash the original message */
+    // Hash the original message
     SHA256(message, message_len, hash);
 
-    /* Verify signature */
+    // Verify signature
     int result = ECDSA_verify(
         0,
         hash,

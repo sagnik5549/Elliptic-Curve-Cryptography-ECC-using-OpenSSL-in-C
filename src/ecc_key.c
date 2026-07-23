@@ -8,7 +8,8 @@ EC_KEY *generate_key_pair(void)
 {
     EC_KEY *key = NULL;
 
-    /* Create key object using NIST P-256 curve */
+    // Create key object using NIST P-256 curve
+
     key = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
 
     if (key == NULL)
@@ -17,7 +18,8 @@ EC_KEY *generate_key_pair(void)
         return NULL;
     }
 
-    /* Generate public/private key pair */
+    // Generate public/private key pair
+    
     if (!EC_KEY_generate_key(key))
     {
         ERR_print_errors_fp(stderr);

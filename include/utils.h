@@ -3,9 +3,7 @@
 
 #include <stddef.h>
 
-/*
- * Print binary data in hexadecimal format.
- */
+//Print binary data in hexadecimal format.
 void print_hex(
     const char *label,
     const unsigned char *data,
@@ -24,9 +22,7 @@ int generate_random_bytes(
     int length
 );
 
-/*
- * Print OpenSSL errors and terminate the program.
- */
+//Print OpenSSL errors and terminate the program.
 void handle_openssl_error(void);
 
 #endif

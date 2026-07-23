@@ -19,7 +19,7 @@ int generate_shared_secret(
         return 0;
     }
 
-    /* Get the ECC group */
+    // Get the ECC group
     const EC_GROUP *group = EC_KEY_get0_group(private_key);
 
     if (group == NULL)
@@ -28,7 +28,7 @@ int generate_shared_secret(
         return 0;
     }
 
-    /* Maximum possible shared secret size */
+    // Maximum possible shared secret size 
     int field_size = (EC_GROUP_get_degree(group) + 7) / 8;
 
     int len = ECDH_compute_key(
